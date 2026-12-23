@@ -1,24 +1,35 @@
-// 1. Wait for the HTML document to fully load before running code
-document.addEventListener("DOMContentLoaded", () => {
-  
-  // 2. Select elements from the HTML
-  const greetingText = document.getElementById("greeting");
-  const nameInput = document.getElementById("name-input");
-  const actionButton = document.getElementById("action-btn");
+// Set current year automatically
+document.getElementById("year").textContent = new Date().getFullYear();
 
-  // 3. Track simple state
-  let clickCount = 0;
+// Theme switcher with localStorage persistence (defaults to dark)
+const toggleBtn = document.getElementById("theme-toggle");
+const root = document.documentElement;
 
-  // 4. Add an event listener for button clicks
-  actionButton.addEventListener("click", () => {
-    clickCount++;
-    const userName = nameInput.value.trim();
+const savedTheme = localStorage.getItem("portfolio-theme") || "dark";
+root.setAttribute("data-theme", savedTheme);
+toggleBtn.textContent = savedTheme === "dark" ? "☀️" : "🌙";
 
-    if (userName) {
-      greetingText.textContent = `Hello, ${userName}! Button clicked ${clickCount} time(s).`;
-    } else {
-      greetingText.textContent = `Hello, Guest! Button clicked ${clickCount} time(s).`;
-    }
-  });
+toggleBtn.addEventListener("click", () => {
+  const current = root.getAttribute("data-theme");
+  const next = current === "dark" ? "light" : "dark";
+  root.setAttribute("data-theme", next);
+  localStorage.setItem("portfolio-theme", next);
+  toggleBtn.textContent = next === "dark" ? "☀️" : "🌙";
+});
 
+// Copy email button with visual confirmation
+const copyBtn = document.getElementById("copy-email");
+const feedback = document.getElementById("copy-feedback");
+
+copyBtn.addEventListener("click", async () => {
+  const email = copyBtn.getAttribute("data-email");
+  try {
+    await navigator.clipboard.writeText(email);
+    feedback.textContent = `Copied ${email} to clipboard!`;
+    setTimeout(() => {
+      feedback.textContent = "";
+    }, 3000);
+  } catch {
+    feedback.textContent = `Email: ${email}`;
+  }
 });
