@@ -1,27 +1,181 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My First Web Page</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salahudheen Ayyob | DevOps Engineer Portfolio</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header class="navbar">
+    <div class="container nav-wrapper">
+      <a href="#" class="brand">salahudheen<span class="dot">.</span>devops</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li>
+            <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme" title="Switch Theme">☀️</button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-    <!-- Headings and Text -->
-    <h1>Welcome to My Website</h1>
-    <p>This is a paragraph with <strong>bold</strong> and <em>italic</em> text.</p>
+  <main>
+    <!-- Hero Section -->
+    <section class="hero container">
+      <div class="hero-content">
+        <div class="status-badge">
+          <span class="pulse"></span> DevOps Trainee @ Zoople Technologies
+        </div>
+        <h1>Building Reliable &amp; <span class="gradient-text">Containerized</span> Infrastructure.</h1>
+        <p class="hero-desc">
+          Hi, I'm <strong>Salahudheen Ayyob</strong>. I focus on Linux systems, containerization, and web server automation—turning code into scalable, production-ready deployments.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">Explore Projects</a>
+          <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+        </div>
+      </div>
 
-    <!-- Link and Image -->
-    <p>Visit <a href="https://developer.mozilla.org" target="_blank">MDN Web Docs</a> to learn more.</p>
-    <img src="https://placeholder.com" alt="Placeholder image" width="150" height="150">
+      <div class="terminal-card" aria-label="Developer Profile Summary">
+        <div class="terminal-header">
+          <span class="term-dot red"></span>
+          <span class="term-dot yellow"></span>
+          <span class="term-dot green"></span>
+          <span class="term-title">salahudheen@docker-host:~</span>
+        </div>
+        <div class="terminal-body">
+          <p><span class="prompt">$</span> whoami</p>
+          <p class="output">Salahudheen Ayyob</p>
+          <p><span class="prompt">$</span> cat current_focus.txt</p>
+          <p class="output">DevOps Training — Zoople Technologies</p>
+          <p><span class="prompt">$</span> docker ps --format "table {{.Names}}\t{{.Status}}"</p>
+          <p class="output">portfolio-nginx   Up 24/7 (Port 80)</p>
+          <p><span class="prompt">$</span> <span class="cursor">_</span></p>
+        </div>
+      </div>
+    </section>
 
-    <!-- Unordered List -->
-    <h2>Key Topics</h2>
-    <ul>
-        <li>HTML Structure</li>
-        <li>Tags and Attributes</li>
-        <li>Semantic Elements</li>
-    </ul>
+    <!-- About Section -->
+    <section id="about" class="section container">
+      <div class="section-header">
+        <span class="section-tag">01 / Profile</span>
+        <h2>About Me</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            I am an aspiring DevOps Engineer currently honing my practical infrastructure and automation skills at <strong>Zoople Technologies</strong>. My focus is on bridging software development and IT operations through clean, reproducible environments.
+          </p>
+          <p>
+            This portfolio represents my first milestone project—built from scratch with semantic HTML, modern CSS, and JavaScript, packaged inside an Alpine-based Docker container, and served via Nginx.
+          </p>
+        </div>
+        <div class="highlights-card">
+          <h3>Core Focus Areas</h3>
+          <ul>
+            <li>Containerizing applications with Docker</li>
+            <li>Configuring high-performance Nginx web servers</li>
+            <li>Linux system administration &amp; shell automation</li>
+            <li>Version control workflows with Git &amp; GitHub</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
+    <!-- Skills Section -->
+    <section id="skills" class="section container">
+      <div class="section-header">
+        <span class="section-tag">02 / Stack</span>
+        <h2>Technical Skills</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>Containers &amp; Web</h3>
+          <div class="tags">
+            <span>Docker</span>
+            <span>Dockerfile</span>
+            <span>Nginx</span>
+            <span>Alpine Linux</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Systems &amp; Scripting</h3>
+          <div class="tags">
+            <span>Linux Administration</span>
+            <span>Bash / Shell</span>
+            <span>SSH &amp; Networking</span>
+            <span>Systemd</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Development &amp; Tools</h3>
+          <div class="tags">
+            <span>Git &amp; GitHub</span>
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>JavaScript</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section container">
+      <div class="section-header">
+        <span class="section-tag">03 / Work</span>
+        <h2>Featured Project</h2>
+      </div>
+      <div class="project-featured">
+        <div class="project-info">
+          <span class="project-badge">First DevOps Milestone</span>
+          <h3>Containerized Personal Portfolio (Nginx + Docker)</h3>
+          <p>
+            Designed and deployed a responsive static portfolio website using a lightweight <code>nginx:alpine</code> Docker image. Configured custom container port mapping and clean static asset delivery for fast load times.
+          </p>
+          <div class="project-tech">
+            <span>Docker</span>
+            <span>Nginx</span>
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>JavaScript</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com" target="_blank" rel="noopener" class="link-arrow">View on GitHub →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section container">
+      <div class="contact-box">
+        <span class="section-tag">04 / Connect</span>
+        <h2>Let's Work Together</h2>
+        <p>Open to DevOps internships, junior cloud roles, and collaborative infrastructure projects.</p>
+        <div class="contact-actions">
+          <button id="copy-email" class="btn btn-primary" data-email="salahudheen@example.com">
+            Copy Email Address
+          </button>
+          <a href="https://github.com" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn</a>
+        </div>
+        <p id="copy-feedback" class="copy-msg" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <p>&copy; <span id="year"></span> Salahudheen Ayyob. DevOps Trainee at Zoople Technologies.</p>
+      <p class="footer-sub">Powered by Nginx &amp; Docker</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
